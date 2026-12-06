@@ -12,6 +12,13 @@ function truncate() {
 		PRAGMA foreign_keys = OFF;
 
 		DELETE FROM external_responses;
+		DELETE FROM public_letter_deliveries;
+		DELETE FROM public_letter_invitations;
+		DELETE FROM public_letter_images;
+		DELETE FROM public_letter_signatures;
+		DELETE FROM public_letter_signables;
+		DELETE FROM public_letter_texts;
+		DELETE FROM public_letters;
 		DELETE FROM initiative_coauthors;
 		DELETE FROM initiative_subscriptions;
 		DELETE FROM initiative_signatures;

@@ -75,6 +75,10 @@ _.each({
 	"/": require("root/controllers/home_controller").router,
 	"/donations": require("root/controllers/donations_controller").router,
 	"/initiatives": require("root/controllers/initiatives_controller").router,
+
+	"/public-letters":
+		require("root/controllers/public_letters_controller").router,
+
 	"/subscriptions": require("root/controllers/subscriptions_controller").router,
 	"/sessions": require("root/controllers/sessions_controller").router,
 	"/user": require("root/controllers/user_controller").router,

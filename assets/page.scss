@@ -4395,7 +4395,8 @@ main {
 	}
 }
 
-#edit-initiative-page {
+#edit-initiative-page,
+#edit-public-letter-page {
 	$tab-radius: 0.5rem;
 	$label-padding: 2rem;
 
@@ -5886,4 +5887,385 @@ main {
 	50%,
 	100% { transform: scale(0); }
   25% { transform: scale(1); }
+}
+
+// Public letters ("avalik kiri"). Header, sheet and the editor reuse the
+// initiative styles; the rest is specific to letters.
+.public-letter-page {
+	$article-width: 72rem;
+	$sidebar-padding: 2rem;
+	$info-size: 1.8rem;
+
+	#initiative-header {
+		.phase-label {
+			display: inline-block;
+			font-size: 1.4rem;
+			font-weight: 500;
+			padding: 0.2rem 1rem;
+			border-radius: 1rem;
+			color: white;
+			background-color: $edit-phase-color;
+
+			&.sign { background-color: $sign-phase-color; }
+			&.published { background-color: $parliament-color; }
+		}
+	}
+
+	.initiative-section center { align-items: flex-start; }
+
+	// The title of the letter form, above the description.
+	.form-title {
+		padding: 2rem 2rem 0;
+		background: $light-background;
+		font-family: $museo-sans;
+		font-size: 2.2rem;
+		font-weight: 500;
+		color: $title-text;
+	}
+
+	.cancel-link { margin-left: 2rem; }
+
+	.initiative-sheet {
+		width: $article-width-percentage;
+		display: flex;
+		flex-direction: column;
+		border-top-left-radius: 0.5rem;
+
+		@include mobile-and-tablet { width: auto; }
+		@media print { width: auto; }
+	}
+
+	.phase-notice {
+		padding: 1.5rem $article-padding;
+		background: $info-background-color;
+		border-bottom: 1px solid $light-background-border;
+		font-size: 1.4rem;
+		line-height: 1.5;
+
+		@include mobile { padding: 1.5rem $article-padding-mobile; }
+		@media print { display: none; }
+
+		p + p { margin-top: 0.5rem; }
+		&.published { background: $light-background; }
+		.editors { color: $secondary-light-text; }
+	}
+
+	article.text {
+		flex-grow: 1;
+		font-size: 1.6rem;
+		font-family: $tisa-pro;
+		padding: $article-padding;
+		line-height: 1.5;
+		word-wrap: break-word;
+
+		@include mobile { padding: $article-padding-mobile; }
+		@media print { padding: 0; }
+
+		&.trix-text { white-space: pre-wrap; }
+	}
+
+	.edit-actions {
+		padding: 0 $article-padding $article-padding;
+		@include mobile { padding: 0 $article-padding-mobile $article-padding-mobile; }
+	}
+
+	.signers {
+		padding: 2rem $article-padding;
+		border-top: 1px solid $light-background-border;
+
+		@include mobile { padding: 2rem $article-padding-mobile; }
+
+		h2 {
+			font-family: $museo-sans;
+			font-size: 2rem;
+			font-weight: 500;
+			color: $title-text;
+		}
+
+		.signer-count {
+			color: $secondary-light-text;
+			margin-bottom: 1.5rem;
+			font-size: 1.4rem;
+		}
+
+		.empty { color: $secondary-light-text; }
+	}
+
+	.signer-list {
+		font-family: $museo-sans;
+		font-size: 1.6rem;
+		line-height: 2.6rem;
+
+		// Not CSS columns, as those would fragment the absolutely positioned
+		// info windows across columns.
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+		column-gap: 3rem;
+
+		@media print { grid-template-columns: 1fr 1fr; }
+
+		.signer {
+			position: relative;
+			padding-left: $info-size + 0.8rem;
+
+			&.mine .name { font-weight: bold; }
+		}
+
+		.signer-info {
+			position: absolute;
+			left: 0;
+			top: 0.4rem;
+
+			summary {
+				list-style: none;
+				cursor: pointer;
+				width: $info-size;
+				height: $info-size;
+
+				&::-webkit-details-marker { display: none; }
+				&:focus { outline: none; }
+				&:focus-visible .info-icon { box-shadow: 0 0 0 0.2rem $link-color; }
+			}
+
+			.info-icon {
+				display: block;
+				width: $info-size;
+				height: $info-size;
+				line-height: $info-size - 0.2rem;
+				border: 0.1rem solid $link-color;
+				border-radius: 50%;
+				color: $link-color;
+				background: white;
+				font-family: serif;
+				font-style: italic;
+				font-weight: bold;
+				font-size: 1.3rem;
+				text-align: center;
+				user-select: none;
+			}
+
+			&[open] .info-icon { background: $link-color; color: white; }
+		}
+
+		.signer-popup {
+			position: absolute;
+			z-index: 10;
+			top: $info-size + 0.6rem;
+			left: -0.5rem;
+			min-width: 20rem;
+			padding: 1rem 1.4rem;
+			background: white;
+			border: 0.1rem solid $light-background-border;
+			border-radius: 0.3rem;
+			box-shadow: 0 0.2rem 1rem rgba(0, 0, 0, 0.2);
+			font-size: 1.4rem;
+			line-height: 1.5;
+
+			.signer-name { display: block; color: $dark-blue; }
+			.signer-birthdate { display: block; color: $text; }
+		}
+	}
+
+	.signing {
+		padding: 2rem $article-padding $article-padding;
+		border-top: 1px solid $light-background-border;
+		background: $light-background;
+		font-family: $museo-sans;
+		line-height: 1.5;
+
+		@include mobile { padding: 2rem $article-padding-mobile; }
+		@media print { display: none; }
+
+		h2 {
+			font-size: 2.4rem;
+			font-weight: 500;
+			color: $title-text;
+			margin-bottom: 1rem;
+		}
+
+		.signature-actions {
+			margin-top: 1.5rem;
+			.link-button { margin-right: 2rem; }
+			form { display: inline; }
+		}
+	}
+
+	.letter-admin {
+		width: 100% - $article-width-percentage;
+		background-color: $light-background;
+		padding: $sidebar-padding;
+		font-size: 1.3rem;
+		line-height: 1.5;
+
+		@include mobile-and-tablet { width: auto; }
+		@media print { display: none; }
+
+		& > h2 {
+			margin: -$sidebar-padding (-$sidebar-padding) 1.5rem;
+			padding: 0 $sidebar-padding;
+			line-height: 3.6rem;
+			background: #e1e1e1;
+			font-size: 1.6rem;
+			color: $dark-blue;
+			font-weight: 900;
+			text-transform: uppercase;
+		}
+
+		.admin-section {
+			& + .admin-section {
+				margin-top: 2rem;
+				padding-top: 2rem;
+				border-top: 1px solid $light-background-border;
+			}
+
+			h3 {
+				font-size: 1.4rem;
+				font-weight: bold;
+				color: $dark-blue;
+				margin-bottom: 0.5rem;
+			}
+
+			p { margin-bottom: 1rem; }
+			.hint { color: $secondary-light-text; }
+			form { margin-bottom: 1rem; }
+
+			label {
+				display: block;
+				margin-bottom: 1rem;
+			}
+
+			input[type=text],
+			input[type=url],
+			textarea {
+				display: block;
+				width: 100%;
+				margin-top: 0.3rem;
+				padding: 0.6rem 0.8rem;
+				border: 0.1rem solid $light-background-border;
+				font: inherit;
+				font-size: 1.3rem;
+				background: white;
+			}
+
+			input[type=file] { display: block; margin-top: 0.3rem; max-width: 100%; }
+
+			.access-link {
+				margin-bottom: 1rem;
+				font-family: monospace;
+				font-size: 1.2rem;
+			}
+
+			.green-button,
+			.blue-button { display: block; width: 100%; text-align: center; }
+
+			.link-button.red { color: $red; }
+		}
+
+		.cover-image {
+			margin-bottom: 1rem;
+
+			img { display: block; width: 100%; height: auto; }
+			figcaption { color: $secondary-light-text; margin-top: 0.3rem; }
+		}
+
+		.invitations {
+			ul { margin-top: 0.5rem; }
+			li { word-break: break-all; }
+			.invitation-meta { color: $secondary-light-text; }
+		}
+	}
+}
+
+#public-letters-page {
+	h1 {
+		font-size: 3.2rem;
+		color: $title-text;
+		margin: 4rem 0 1rem;
+	}
+
+	h2 {
+		font-size: 2.4rem;
+		font-weight: 500;
+		color: $title-text;
+		margin: 3rem 0 1rem;
+	}
+
+	.description { font-size: 1.6rem; line-height: 1.5; margin-bottom: 2rem; }
+
+	.actions .green-button {
+		color: white;
+		text-decoration: none;
+	}
+
+	.public-letters {
+		font-size: 1.6rem;
+		line-height: 1.5;
+		list-style: none;
+		margin-left: 0;
+
+		li {
+			padding: 1rem 0;
+			border-bottom: 1px solid $light-background-border;
+		}
+
+		.title { font-weight: 500; color: $dark-blue; }
+		time,
+		.signature-count { color: $secondary-light-text; font-size: 1.4rem; }
+
+		.phase-label {
+			font-size: 1.2rem;
+			padding: 0.1rem 0.8rem;
+			border-radius: 1rem;
+			color: white;
+			background-color: $edit-phase-color;
+
+			&.sign { background-color: $sign-phase-color; }
+		}
+	}
+
+	.empty { color: $secondary-light-text; }
+}
+
+#public-letter-deliveries-page {
+	h2 { margin-top: 3rem; }
+	h3 { font-size: 1.8rem; margin: 3rem 0 1rem; color: $title-text; }
+	p { margin-bottom: 1rem; line-height: 1.5; }
+
+	.recipient-group {
+		margin-bottom: 2rem;
+		legend { font-weight: bold; margin-bottom: 0.5rem; }
+	}
+
+	.recipient { display: block; margin-bottom: 0.5rem; }
+	.recipient-email { color: $secondary-light-text; }
+	.sent { color: $secondary-light-text; }
+
+	.other-emails {
+		display: block;
+		margin-bottom: 1rem;
+
+		textarea {
+			display: block;
+			width: 100%;
+			max-width: 60rem;
+			padding: 0.8rem;
+			border: 0.1rem solid $light-background-border;
+			font: inherit;
+		}
+	}
+
+	.reply-to { display: block; margin-bottom: 1.5rem; }
+
+	.preview-body {
+		white-space: pre-wrap;
+		word-wrap: break-word;
+		padding: 1.5rem;
+		background: $light-background;
+		border: 0.1rem solid $light-background-border;
+		font-family: monospace;
+		font-size: 1.3rem;
+		line-height: 1.5;
+	}
+
+	.deliveries { li { padding: 0.3rem 0; } .error { color: $red; } }
 }

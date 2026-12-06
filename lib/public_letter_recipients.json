@@ -1,0 +1,38 @@
+[
+	{
+		"id": "err-uudised",
+		"group": "media",
+		"name": "ERR uudistetoimetus",
+		"email": "uudised@err.ee"
+	},
+	{
+		"id": "err-news",
+		"group": "media",
+		"name": "ERR News (inglise keeles)",
+		"email": "news@err.ee"
+	},
+	{
+		"id": "err-rus",
+		"group": "media",
+		"name": "ERR rus.err.ee (vene keeles)",
+		"email": "rus@err.ee"
+	},
+	{
+		"id": "postimees",
+		"group": "media",
+		"name": "Postimees (uudisvihjed)",
+		"email": "vihje@postimees.ee"
+	},
+	{
+		"id": "riigikogu",
+		"group": "institution",
+		"name": "Riigikogu",
+		"email": "riigikogu@riigikogu.ee"
+	},
+	{
+		"id": "oiguskantsler",
+		"group": "institution",
+		"name": "Õiguskantsler",
+		"email": "info@oiguskantsler.ee"
+	}
+]
