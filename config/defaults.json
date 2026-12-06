@@ -47,6 +47,10 @@
 	"timestampUrl": null,
 	"parliamentEmail": null,
 
+	"publicLetterEmail": "Rahvaalgatus <avalik.kiri@rahvaalgatus.ee>",
+	"publicLetterMaxInvitations": 500,
+	"publicLetterMaxRecipients": 50,
+
 	"maksekeskusUrl": "https://payment.maksekeskus.ee/pay/1/link.html",
 	"maksekeskusId": "62c9e4f7-beea-4120-a08d-3dbafda55c9a",
 
